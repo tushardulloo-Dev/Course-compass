@@ -309,7 +309,7 @@ CREATE POLICY "update_own_learning_sessions" ON learning_sessions FOR UPDATE
 TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);
 
 DROP POLICY IF EXISTS "delete_own_learning_sessions" ON learning_sessions;
-CREATE POLICY "delete_own_learning_sessions" ON learning_goals FOR DELETE
+CREATE POLICY "delete_own_learning_sessions" ON learning_sessions FOR DELETE
 TO authenticated USING (auth.uid() = user_id);
 
 -- ========== learning_quizzes ==========

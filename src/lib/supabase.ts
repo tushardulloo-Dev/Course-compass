@@ -1,15 +1,15 @@
-import { createClient } from '@supabase/supabase-js';
+export async function getFunctionHeaders(
+  includeContentType = true
+): Promise<Record<string, string>> {
+  const { data: { session }, error } = await supabase.auth.getSession();
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+  if (error || !session?.access_token) {
+    throw new Error('Please sign in to continue.');
+  }
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables. Please check your .env file.');
+  return {
+    apikey: supabaseAnonKey,
+    Authorization: `Bearer ${session.access_token}`,
+    ...(includeContentType ? { 'Content-Type': 'application/json' } : {}),
+  };
 }
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
-  auth: {
-    persistSession: true,
-    autoRefreshToken: true,
-  },
-});

@@ -1,6 +1,6 @@
 import { AIRoadmap, AIRoadmapMilestone } from '@/types';
 
-import { supabase as supabaseClient } from '@/lib/supabase';
+import { supabase as supabaseClient, getFunctionHeaders } from '@/lib/supabase';
 
 interface AIRoadmapResponse {
   roadmap_id: string;
@@ -17,10 +17,8 @@ export async function generateAIRoadmap(
   weeklyHours: number | null
 ): Promise<AIRoadmapResponse> {
   const apiUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/ai-roadmap`;
-  const headers = {
-    Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
-    'Content-Type': 'application/json',
-  };
+  const headers = await 
+getFunctionHeaders();
   const response = await fetch(apiUrl, {
     method: 'POST',
     headers,
